@@ -26,6 +26,13 @@ def main():
         raise SystemExit("entry line must not hold control characters")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry must be exactly one line")
+    # One sentence: the bounty wants a single sentence, so after the final
+    # full stop there must be no other sentence terminator left inside.
+    body = line[:-1] if line.endswith(".") else line
+    if any(ch in body for ch in ".!?"):
+        raise SystemExit("entry must be exactly one sentence")
+    if not line.endswith((".", "!", "?")):
+        raise SystemExit("entry must end with sentence punctuation")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as handle:
